@@ -1,0 +1,31 @@
+# mktestcert default configuration file
+
+# num_certs <x>, where x>0. `num_certs 1` creates a self-signed cert
+num_certs: 2
+
+# The default node is for default configuration that affects every
+# cert. If you want a fully ED448 chain, you'd set that here.
+default:
+  # The cryptosystem for which to generate these keys and certs.
+  # Possible: rsa, dsa, ed25519, ed448, ecdsa
+  # Default: rsa
+  algo: rsa
+
+  # This is different for each algorithm. All sizes are in bits.
+  # Any empty fields are set to defaults. Don't need all semicolons.
+  # rsa: <n size>;<e>;<primes>
+  #   def: 2048;65537;2
+  # dsa: <p size>;<q size>
+  #   def: 2048;224
+  # ecdsa: <curve>
+  #   def: p-256
+  # Ignored for ed25519 and ed448.
+  algo_args: 2048;65537;2
+
+
+# Here is an example cert_overrides section, overwriting the key size
+# of the second cert (0 indexed)
+cert_overrides:
+  "1":
+    algo_args: 4096
+  

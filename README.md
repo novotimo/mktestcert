@@ -4,32 +4,27 @@ This is a utility for quickly generating a full cert chain with
 a single command, since the OpenSSL CLI tool needs a directory
 structure and 10+ commands to generate a cert chain.
 
-This is a bit simpler, generating everything from a yaml file
-with sane defaults. The main use case is generating test chains for
+This is a bit simpler, generating everything from a YAML file
+with sane defaults. The main use case is generating chains for testing
 TLS-enabled software.
 
+I've done this in C++ because PyOpenSSL doesn't often use bleeding-edge
+versions of OpenSSL and doesn't implement the whole libcrypto API,
+which I will need when we get an amendment the X509 supporting PQ
+certs, as well as an OpenSSL implementation of them.
 
-## Prerequisites:
 
-- pyopenssl
-- PyYAML
-
-It's recommended to run mktestcert in a virtualenv.
-
-### Virtualenv setup
+## Installation
 
 ```bash
-python -m venv venv
-. ./venv/bin/activate
-pip install -r requirements.txt
+mkdir build
+cd build && cmake ..
+cmake -B .
 ```
 
-## Usage:
+## Usage
 
-```
-# Run the following line only if you're using a virtualenv:
-. ./venv/bin/activate
-
+```bash
 ./mktestcert.py <config.yml>
 ```
 
@@ -54,3 +49,9 @@ default: []
       certs in the chain, such as changing just the RSA bit size
 	  in the 3rd certificate in a 5-certificate chain.
 - [ ] Support X509v3 extensions in a user-friendly way
+
+
+## Debated features:
+- Allowing users to provide a subset of key values from which to
+  generate the rest, like generating an RSA key from `p` and `q`
+  or and ED25519 key from its seed.
